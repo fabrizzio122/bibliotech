@@ -1,0 +1,105 @@
+newman
+
+BiblioTech API
+
+Folder Libros (RN-01)
+Sub-folder 01 · GET libros → 200 con estado calculado
+  GET http://localhost:8080/api/libros [200 OK, 1.35kB, 40ms]
+  Pass  Estado 200
+  Pass  Responde un arreglo
+  Pass  Cada libro tiene estado DISPONIBLE o NO DISPONIBLE
+
+Sub-folder 02 · POST libro válido → 201
+  POST http://localhost:8080/api/libros [201 Created, 388B, 13ms]
+  Pass  Estado 201
+  Pass  Devuelve id e ISBN enviado
+  Pass  Con 1 ejemplar queda DISPONIBLE
+
+Sub-folder 03 · POST libro sin ISBN → 400
+  POST http://localhost:8080/api/libros [400 Bad Request, 269B, 7ms]
+  Pass  Estado 400
+  Pass  Mensaje: El ISBN es obligatorio
+
+Sub-folder 04 · POST libro con ejemplares negativos → 400
+  POST http://localhost:8080/api/libros [400 Bad Request, 285B, 7ms]
+  Pass  Estado 400
+  Pass  Mensaje de ejemplares negativos
+
+Sub-folder 05 · POST libro con ISBN repetido → 409
+  POST http://localhost:8080/api/libros [409 Conflict, 317B, 15ms]
+  Pass  Estado 409
+  Pass  Mensaje de ISBN duplicado
+
+Folder Estudiantes (RN-02)
+Sub-folder 06 · POST estudiante → 201 ACTIVO
+  POST http://localhost:8080/api/estudiantes [201 Created, 326B, 9ms]
+  Pass  Estado 201
+  Pass  Estado inicial ACTIVO (RN-02)
+
+Sub-folder 07 · POST estudiante con DNI repetido → 409
+  POST http://localhost:8080/api/estudiantes [409 Conflict, 316B, 9ms]
+  Pass  Estado 409
+  Pass  Mensaje de DNI duplicado
+
+Sub-folder 08 · POST estudiante con DNI de 7 dígitos → 400
+  POST http://localhost:8080/api/estudiantes [400 Bad Request, 275B, 5ms]
+  Pass  Estado 400
+  Pass  Mensaje de formato de DNI
+
+Folder Préstamos (RN-03 / RN-04)
+Sub-folder 09 · POST préstamo → 201 y baja un ejemplar
+  POST http://localhost:8080/api/prestamos [201 Created, 537B, 20ms]
+  Pass  Estado 201
+  Pass  Préstamo ACTIVO
+  Pass  El libro baja de 1 a 0 ejemplares
+
+Sub-folder 10 · POST préstamo sin ejemplares → 400
+  POST http://localhost:8080/api/prestamos [400 Bad Request, 287B, 14ms]
+  Pass  Estado 400
+  Pass  Mensaje sin ejemplares
+
+Sub-folder 11 · POST préstamo de libro inexistente → 404
+  POST http://localhost:8080/api/prestamos [404 Not Found, 292B, 9ms]
+  Pass  Estado 404
+  Pass  Mensaje libro no existe
+
+Sub-folder 12 · PUT devolución → 200 DEVUELTO y sube un ejemplar
+  PUT http://localhost:8080/api/prestamos/4/devolucion [200 OK, 531B, 14ms]
+  Pass  Estado 200
+  Pass  Préstamo DEVUELTO
+  Pass  El libro vuelve a 1 ejemplar
+
+Sub-folder 13 · PUT devolución repetida → 400
+  PUT http://localhost:8080/api/prestamos/4/devolucion [400 Bad Request, 275B, 12ms]
+  Pass  Estado 400
+  Pass  Mensaje ya devuelto
+
+Sub-folder 14 · PUT devolución de préstamo inexistente → 404
+  PUT http://localhost:8080/api/prestamos/999999/devolucion [404 Not Found, 296B, 9ms]
+  Pass  Estado 404
+  Pass  Mensaje préstamo no existe
+
+Sub-folder 15 · GET libro por id → 200 con 1 ejemplar
+  GET http://localhost:8080/api/libros/9 [200 OK, 383B, 8ms]
+  Pass  Estado 200
+  Pass  Ejemplares restituidos y DISPONIBLE
+
+----------------------------------------------------------------
+|                         |         executed |          failed |
+--------------------------+------------------+------------------
+|              iterations |                1 |               0 |
+--------------------------+------------------+------------------
+|                requests |               15 |               0 |
+--------------------------+------------------+------------------
+|            test-scripts |               15 |               0 |
+--------------------------+------------------+------------------
+|      prerequest-scripts |                2 |               0 |
+--------------------------+------------------+------------------
+|              assertions |               34 |               0 |
+----------------------------------------------------------------
+| total run duration: 474ms                                    |
+----------------------------------------------------------------
+| total data received: 2.39kB (approx)                         |
+----------------------------------------------------------------
+| average response time: 12ms [min: 5ms, max: 40ms, s.d.: 8ms] |
+----------------------------------------------------------------

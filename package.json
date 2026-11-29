@@ -1,0 +1,13 @@
+{
+  "name": "bibliotech-pruebas",
+  "private": true,
+  "description": "Pruebas E2E (Cypress) y de API (Newman) de BiblioTech",
+  "scripts": {
+    "e2e": "cypress run",
+    "api": "newman run postman/coleccion.json -e postman/entorno.json"
+  },
+  "devDependencies": {
+    "cypress": "^15.21.2",
+    "newman": "^6.2.3"
+  }
+}

@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+Test set: pe.edu.upeu.bibliotech.integracion.PrestamoConcurrenciaIT
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.287 s <<< FAILURE! -- in pe.edu.upeu.bibliotech.integracion.PrestamoConcurrenciaIT
+pe.edu.upeu.bibliotech.integracion.PrestamoConcurrenciaIT.ultimoEjemplarSoloSePrestaUnaVez -- Time elapsed: 0.836 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 1
+ but was: 8
+	at pe.edu.upeu.bibliotech.integracion.PrestamoConcurrenciaIT.ultimoEjemplarSoloSePrestaUnaVez(PrestamoConcurrenciaIT.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

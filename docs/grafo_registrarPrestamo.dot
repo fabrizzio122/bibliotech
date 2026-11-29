@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; graph [fontname="Helvetica", nodesep=0.35, ranksep=0.28, label="registrarPrestamo()  ·  N = 14, A = 17  →  V(G) = 17 − 14 + 2 = 5", labelloc=b, fontsize=11];
+ node [shape=circle, fontname="Helvetica", fontsize=11, width=0.42, fixedsize=true, style=filled, fillcolor="#ffffff", color="#1e3a5f"];
+ edge [fontname="Helvetica", fontsize=9, color="#475569", arrowsize=0.6];
+ 2 [fillcolor="#dbeafe", xlabel="D1"]; 4 [fillcolor="#dbeafe", xlabel="D2"]; 7 [fillcolor="#dbeafe", xlabel="D3"]; 10 [fillcolor="#dbeafe", xlabel="D4"];
+ 3 [fillcolor="#fee2e2"]; 5 [fillcolor="#fee2e2"]; 8 [fillcolor="#fee2e2"]; 11 [fillcolor="#fee2e2"]; 13 [fillcolor="#dcfce7"];
+ F [label="F", fillcolor="#e2e8f0"];
+ 1->2; 2->3 [label="no existe"]; 2->4 [label="existe"]; 4->5 [label="≤ 0"]; 4->6 [label="> 0"]; 6->7;
+ 7->8 [label="inactivo"]; 7->9 [label="activo"]; 9->10; 10->11 [label="≥ 3"]; 10->12 [label="< 3"]; 12->13;
+ 3->F; 5->F; 8->F; 11->F; 13->F;
+}

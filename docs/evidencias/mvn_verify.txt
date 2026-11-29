@@ -1,0 +1,16 @@
+ T E S T S
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.698 s -- in Mockito · PrestamoService
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in devolverLibro() · V(G) = 3
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in registrarPrestamo() · V(G) = 5
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s -- in Camino básico · PrestamoService
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in RN-01 / RN-02 · Unicidad y registro
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in RN-02 · Validación de estudiantes
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in RN-01 · Validación de libros (CP01–CP06)
+Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+ T E S T S
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.82 s -- in @SpringBootTest · Flujo de préstamos
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.821 s -- in @SpringBootTest · Concurrencia en préstamos (H-01)
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.410 s -- in @WebMvcTest · LibroController
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+All coverage checks have been met.
+BUILD SUCCESS
