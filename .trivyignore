@@ -1,0 +1,5 @@
+# Riesgos ACEPTADOS tras el análisis (ver docs/seguridad.md). Revisar al migrar a Spring Boot 4.
+# Spring WebMVC 6.2.19 · solo explotable con XsltView y mapeo "/**" con vistas; BiblioTech solo usa @RestController.
+CVE-2026-47884
+# Spring WebMVC 6.2.19 · solo afecta Server-Sent Events con fragmentos de vista; BiblioTech no usa SSE.
+CVE-2026-47890

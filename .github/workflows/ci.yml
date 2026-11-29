@@ -198,6 +198,7 @@ jobs:
           scan-type: rootfs
           scan-ref: escaneo
           scanners: vuln
+          trivyignores: .trivyignore
           format: table
           output: trivy-backend.txt
           exit-code: '0'
