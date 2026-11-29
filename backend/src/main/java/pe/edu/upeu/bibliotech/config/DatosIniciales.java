@@ -9,9 +9,9 @@ import pe.edu.upeu.bibliotech.model.Libro;
 import pe.edu.upeu.bibliotech.repository.EstudianteRepository;
 import pe.edu.upeu.bibliotech.repository.LibroRepository;
 
-/** Datos de demostración (no se cargan en el perfil "test"). */
+/** Datos de demostración: solo sin perfil o con el perfil "dev" (en prod los carga database/init.sql). */
 @Component
-@Profile("!test")
+@Profile({"default", "dev"})
 public class DatosIniciales implements CommandLineRunner {
 
     private final LibroRepository libroRepository;
