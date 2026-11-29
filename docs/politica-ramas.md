@@ -31,3 +31,7 @@
 - ✅ Require a pull request before merging
 - ✅ Require status checks to pass: `Backend · mvn verify + JaCoCo`, `Frontend · ng test + build`
 - ✅ Do not allow bypassing the above settings
+
+## Lección aprendida
+
+GitHub no genera eventos de push cuando se suben más de 3 ramas en un solo `git push`: el CI no se ejecutó. Las ramas se suben de a una (o se dispara el CI con un commit o un PR).
