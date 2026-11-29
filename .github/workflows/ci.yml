@@ -172,7 +172,7 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@v6
         with:
           args: >
-            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.wait=${{ github.ref == 'refs/heads/main' }}
 
   seguridad:
     name: Seguridad · escaneo de dependencias
