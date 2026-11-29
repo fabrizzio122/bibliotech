@@ -59,7 +59,10 @@ describe('PrestamoService (HttpTestingController)', () => {
   });
 
   it('GET /api/prestamos lista los préstamos', () => {
-    service.listar().subscribe();
+    let cantidad = -1;
+    service.listar().subscribe((prestamos) => (cantidad = prestamos.length));
+
     http.expectOne({ method: 'GET', url: '/api/prestamos' }).flush([]);
+    expect(cantidad).toBe(0);
   });
 });
