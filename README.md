@@ -8,7 +8,7 @@ JUnit 5, camino básico, Mockito, JaCoCo, `@WebMvcTest`, `@SpringBootTest`, Angu
 | Herramienta | Versión usada |
 |---|---|
 | Java (JDK) | 17 o superior (probado con 21) |
-| Maven | 3.9 |
+| Maven | 3.9 (o el wrapper incluido: `mvnw` / `mvnw.cmd`, que lo descarga solo) |
 | Spring Boot | 3.5.16 |
 | PostgreSQL | 16 (perfil `postgres`) · H2 en memoria por defecto y para pruebas |
 | Node.js / npm | 20 o 22 / 10 |
@@ -54,6 +54,9 @@ npm install
 ```
 
 ## Comandos de revisión
+
+> ¿No tienes Maven instalado? En `backend/` usa `mvnw.cmd test` / `mvnw.cmd verify` (Windows)
+> o `./mvnw test` / `./mvnw verify` (Linux/Mac): descarga Maven 3.9.11 la primera vez.
 
 | Comando (carpeta) | Qué comprueba | Resultado obtenido |
 |---|---|---|
