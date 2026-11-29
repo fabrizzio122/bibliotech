@@ -1,4 +1,4 @@
-# BiblioTech · Estrategia integral de pruebas (Producto Académico U1)
+# BiblioTech · Pruebas (U1) y pipeline CI/CD con contenedores (U2)
 
 Sistema de préstamos de biblioteca con su estrategia de pruebas completa:
 JUnit 5, camino básico, Mockito, JaCoCo, `@WebMvcTest`, `@SpringBootTest`, Angular (TestBed + HttpTestingController), Cypress y Postman/Newman.
@@ -10,7 +10,8 @@ JUnit 5, camino básico, Mockito, JaCoCo, `@WebMvcTest`, `@SpringBootTest`, Angu
 | Java (JDK) | 17 o superior (probado con 21) |
 | Maven | 3.9 (o el wrapper incluido: `mvnw` / `mvnw.cmd`, que lo descarga solo) |
 | Spring Boot | 3.5.16 |
-| PostgreSQL | 16 (perfil `postgres`) · H2 en memoria por defecto y para pruebas |
+| PostgreSQL | 17 en Docker (`db`) · H2 en memoria sin Docker y en las pruebas |
+| Docker Desktop | con Docker Compose v2 (Unidad 2) |
 | Node.js / npm | 20 o 22 / 10 |
 | Angular | 19.2 (Karma + Jasmine) |
 | Cypress | 15 |
@@ -84,9 +85,8 @@ Los errores responden `{"mensaje": "..."}`.
 
 ## Base de datos
 
-- **PostgreSQL (stack del curso):** `docker compose up -d` (o una instalación local con usuario/clave `postgres` y base `bibliotech`) y luego
-  `mvn spring-boot:run -Dspring-boot.run.profiles=postgres`. Hibernate crea las tablas `libros`, `estudiantes` y `prestamos` con las columnas `isbn` y `dni` únicas.
-- **H2 en memoria:** perfil por defecto (sin instalar nada) y base aislada para las pruebas (`application-test.properties`).
+- **Sin Docker:** sin perfil activo se usa H2 en memoria (no hay que instalar nada); las pruebas también usan H2.
+- **Con Docker:** PostgreSQL 17 en el contenedor `db`. `database/init.sql` crea las tablas y los datos de prueba (obligatorio para el perfil `prod`).
 
 ## Sesión 1 · Casos de prueba de RN-01
 
@@ -94,3 +94,44 @@ Los errores responden `{"mensaje": "..."}`.
 resultado esperado/obtenido, estado) con los casos CP01–CP06 de la Sesión 1 (978001 · Programación Java · Juan Pérez · 5)
 y la relación con CA-01…CA-07. Cada caso está automatizado: `LibroValidadorTest` (CP01, CP02, CP04, CP05, CP06) y
 `RegistroServiciosTest.cp03_isbnDuplicado` (CP03).
+
+## Unidad 2 · Pipeline CI/CD y contenedores
+
+| Pieza | Archivo | Qué hace |
+|---|---|---|
+| Integración continua | `.github/workflows/ci.yml` | En cada push y PR: `mvn verify`, `ng test`, Cypress, Newman, SonarCloud (quality gate) y escaneo de dependencias, con caché de Maven y npm |
+| Entrega continua | `.github/workflows/cd.yml` | Etiqueta `vX.Y.Z` o merge a `main`: pruebas → imágenes en GHCR → despliegue HTTPS y verificación |
+| Contenedores | `backend/Dockerfile`, `frontend/Dockerfile` | Multi-stage: compila (Maven / Node) y ejecuta (JRE / Nginx) |
+| Compose (local) | `docker-compose.yml` + `.env` | db + backend + frontend construidos desde el código |
+| Compose (release) | `docker-compose.release.yml` | Las mismas piezas desde GHCR + proxy Nginx con HTTPS |
+| Blue-green | `docker-compose.bluegreen.yml`, `scripts/cambiar-color.*` | Dos versiones del frontend y cambio o rollback inmediato |
+| Rendimiento | `performance/` | Plan JMeter y resultados |
+| Documentación | `docs/politica-ramas.md`, `docs/estrategia-entrega.md`, `docs/seguridad.md` | Git Flow, versionado, secretos, estrategia y hallazgos |
+
+### Levantar todo en local (construyendo las imágenes)
+
+```bash
+copy .env.example .env          # Linux/Mac: cp .env.example .env  → edita DB_PASSWORD
+docker compose up -d --build
+docker compose ps               # db, backend y frontend: Up (healthy)
+# http://localhost:4200
+```
+
+### Desplegar la versión publicada con HTTPS
+
+```powershell
+.\scripts\generar-certificados.ps1                  # crea certs/ (no se sube a Git)
+docker compose -f docker-compose.release.yml pull
+docker compose -f docker-compose.release.yml up -d
+docker compose -f docker-compose.release.yml ps
+# https://localhost   (http://localhost redirige a HTTPS)
+```
+
+Imágenes: `docker pull ghcr.io/fabrizzio122/bibliotech-backend:1.0.0` y `docker pull ghcr.io/fabrizzio122/bibliotech-frontend:1.0.0`.
+
+### Secretos que hay que crear en GitHub (Settings → Secrets and variables → Actions)
+
+| Secreto | Para qué |
+|---|---|
+| `SONAR_TOKEN` | Análisis de SonarCloud en `ci.yml` |
+| `DB_PASSWORD` | Contraseña de PostgreSQL en el despliegue de `cd.yml` |
