@@ -4,3 +4,10 @@ frontend/.angular/
 frontend/dist/
 frontend/coverage/
 *.log
+
+# Unidad 2: secretos y certificados locales (NUNCA se suben)
+.env
+certs/
+*.pem
+*.key
+performance/resultados/
